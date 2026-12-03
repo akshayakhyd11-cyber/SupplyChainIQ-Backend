@@ -279,8 +279,16 @@ def recommend_shipment(shipment: ShipmentInput):
 
 @app.post("/orchestrate")
 def orchestration_endpoint(shipment: ShipmentInput):
-    recommendation_result = recommend_shipment(shipment)
-    return {"recommendation_result": recommendation_result, "orchestration_result": orchestrate_shipment(recommendation_result)}
+    # Run ML prediction and SHAP without waiting for Gemini.
+    prediction_result = predict_core(shipment, include_recommendations=False)
+
+    # Create operational actions independently of Gemini availability.
+    orchestration_result = orchestrate_shipment(prediction_result)
+
+    return {
+        "recommendation_result": prediction_result,
+        "orchestration_result": orchestration_result
+    }
 
 @app.get("/orchestration/status")
 def orchestration_status():
