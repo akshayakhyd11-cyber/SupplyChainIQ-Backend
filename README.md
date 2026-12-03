@@ -7,7 +7,7 @@ FastAPI backend for shipment late-delivery risk prediction, SHAP explanations, G
 Place these four files in `artifacts/` before running or deploying:
 
 - `artifacts/SupplyChainIQ_Model.joblib`
-- `SupplyChainIQ_Input_Schema.json`
+- `artifacts/SupplyChainIQ_Input_Schema.json`
 - `SupplyChainIQ_SHAP_Background.npy`
 - `SupplyChainIQ_SHAP_Feature_Names.json`
 
