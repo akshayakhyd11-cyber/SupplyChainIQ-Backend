@@ -9,7 +9,7 @@ Place these four files in `artifacts/` before running or deploying:
 - `artifacts/SupplyChainIQ_Model.joblib`
 - `artifacts/SupplyChainIQ_Input_Schema.json`
 - `artifacts/SupplyChainIQ_SHAP_Background.npy`
-- `SupplyChainIQ_SHAP_Feature_Names.json`
+- `artifacts/SupplyChainIQ_SHAP_Feature_Names.json`
 
 The application validates model/schema feature order and SHAP feature alignment at startup.
 
