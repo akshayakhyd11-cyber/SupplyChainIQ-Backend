@@ -57,7 +57,7 @@ if len(shap_feature_names) != 75 or shap_feature_names != backend_feature_names:
 shap_masker = shap.maskers.Independent(shap_background, max_samples=500)
 shap_explainer = shap.LinearExplainer(model, shap_masker)
 
-GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 gemini_client = genai.Client(api_key=GEMINI_API_KEY) if GEMINI_API_KEY else None
 
